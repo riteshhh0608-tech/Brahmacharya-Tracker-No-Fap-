@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ब्रह्मचर्य — The Path</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8651A;
+    --deep-saffron: #C4490D;
+    --gold: #D4A017;
+    --gold-light: #F0C84A;
+    --cream: #FDF6E3;
+    --parchment: #F5E6C8;
+    --dark: #1A0F00;
+    --dark2: #2E1A00;
+    --dark3: #3D2400;
+    --text-main: #3D2400;
+    --text-muted: #7A5C30;
+    --red-urge: #C0392B;
+    --green-habit: #1E7B34;
+    --shadow: 0 4px 24px rgba(200,80,10,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(232,101,26,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(212,160,23,0.09) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A017' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; padding: 0 0 100px 0; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(160deg, var(--dark) 0%, var(--dark2) 60%, var(--dark3) 100%);
+    padding: 44px 20px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--saffron), var(--gold), transparent);
+  }
+  .om-symbol {
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212,160,23,0.5);
+    letter-spacing: 2px;
+    animation: glow 3s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%,100% { text-shadow: 0 0 20px rgba(212,160,23,0.4); }
+    50% { text-shadow: 0 0 35px rgba(212,160,23,0.85), 0 0 60px rgba(232,101,26,0.3); }
+  }
+  .app-title {
+    font-family: 'Yatra One', cursive;
+    font-size: 1.7rem;
+    color: var(--cream);
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+  .app-subtitle {
+    font-size: 0.75rem;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    opacity: 0.8;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    background: var(--dark);
+    border-bottom: 2px solid var(--gold);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1;
+    min-width: 70px;
+    padding: 11px 6px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: rgba(212,160,23,0.5);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab .tab-icon { display: block; font-size: 1.1rem; margin-bottom: 2px; }
+  .nav-tab.active { color: var(--gold); border-bottom: 2px solid var(--saffron); }
+  .nav-tab:hover { color: var(--gold-light); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 18px 16px; }
+  .section.active { display: block; }
+
+  /* STREAK CARD */
+  .streak-card {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark3) 100%);
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid rgba(212,160,23,0.3);
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .streak-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(212,160,23,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .streak-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .streak-number {
+    font-family: 'Yatra One', cursive;
+    font-size: 5.5rem;
+    line-height: 1;
+    color: var(--gold-light);
+    text-shadow: 0 0 30px rgba(212,160,23,0.4);
+  }
+  .streak-days-label {
+    font-size: 0.85rem;
+    color: rgba(212,160,23,0.7);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+  .streak-since {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    margin-top: 10px;
+  }
+  .milestone-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--saffron), var(--gold));
+    color: var(--dark);
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* RELAPSE BUTTON */
+  .relapse-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(192,57,43,0.4);
+    background: rgba(192,57,43,0.08);
+    color: #E57373;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .relapse-btn:hover { background: rgba(192,57,43,0.15); border-color: var(--red-urge); }
+
+  /* BENEFIT PROGRESS */
+  .benefit-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--saffron);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .benefit-day { font-size: 0.68rem; font-weight: 600; color: var(--saffron); letter-spacing: 2px; text-transform: uppercase; }
+  .benefit-title { font-size: 0.95rem; font-weight: 600; color: var(--dark); margin: 4px 0 2px; }
+  .benefit-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+  .benefit-card.unlocked { border-left-color: var(--green-habit); }
+  .benefit-card.unlocked .benefit-day { color: var(--green-habit); }
+  .benefit-card.locked { opacity: 0.45; }
+
+  /* SHLOKA CARD */
+  .shloka-card {
+    background: linear-gradient(135deg, var(--dark2), var(--dark));
+    border-radius: 18px;
+    padding: 22px 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(212,160,23,0.25);
+    text-align: center;
+    position: relative;
+  }
+  .shloka-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .shloka-nav-btn {
+    background: rgba(212,160,23,0.15);
+    border: 1px solid rgba(212,160,23,0.3);
+    color: var(--gold);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .shloka-nav-btn:hover { background: rgba(212,160,23,0.3); }
+  .shloka-counter { font-size: 0.7rem; color: rgba(212,160,23,0.5); letter-spacing: 2px; }
+  .shloka-sanskrit {
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    line-height: 1.8;
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px rgba(212,160,23,0.2);
+  }
+  .shloka-meaning {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .shloka-source { font-size: 0.68rem; color: var(--saffron); margin-top: 10px; letter-spacing: 1px; }
+
+  /* URGE EMERGENCY */
+  .urge-card {
+    background: linear-gradient(135deg, #3D0000, #1A0000);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(192,57,43,0.35);
+  }
+  .urge-title {
+    font-family: 'Yatra One', cursive;
+    font-size: 1.1rem;
+    color: #FF6B6B;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .urge-quote {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    font-weight: 500;
+    margin-bottom: 14px;
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    border-left: 3px solid var(--red-urge);
+  }
+  .urge-quote-author { font-size: 0.7rem; color: rgba(255,107,107,0.7); margin-top: 6px; display: block; }
+  .urge-action-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: var(--saffron);
+    color: white;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+  }
+  .urge-action-btn:hover { background: var(--deep-saffron); transform: translateY(-1px); }
+  .urge-action-btn.secondary {
+    background: transparent;
+    border: 1.5px solid rgba(232,101,26,0.4);
+    color: var(--saffron);
+  }
+
+  /* VIDEO LINKS */
+  .video-card {
+    background: white;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+    border: 1px solid rgba(212,160,23,0.15);
+  }
+  .video-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); border-color: var(--gold); }
+  .video-thumb {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--red-urge), #8B0000);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .video-info { flex: 1; }
+  .video-title { font-size: 0.82rem; font-weight: 600; color: var(--dark); line-height: 1.4; }
+  .video-channel { font-size: 0.7rem; color: var(--text-muted); margin-top: 3px; }
+  .video-arrow { font-size: 1rem; color: var(--text-muted); }
+
+  /* HABIT CHECKLIST */
+  .habit-item {
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: all 0.18s;
+    border: 1.5px solid transparent;
+  }
+  .habit-item.done { border-color: var(--green-habit); background: rgba(30,123,52,0.04); }
+  .habit-item:active { transform: scale(0.98); }
+  .habit-checkbox {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 2px solid #CCC;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+  }
+  .habit-item.done .habit-checkbox { background: var(--green-habit); border-color: var(--green-habit); color: white; }
+  .habit-icon { font-size: 1.3rem; }
+  .habit-name { font-size: 0.9rem; font-weight: 500; }
+  .habit-item.done .habit-name { text-decoration: line-through; color: var(--text-muted); }
+  .habit-streak-badge { margin-left: auto; font-size: 0.68rem; background: rgba(212,160,23,0.12); color: var(--gold); padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
+
+  /* RELAPSE LOG MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-sheet {
+    background: var(--cream);
+    border-radius: 24px 24px 0 0;
+    padding: 24px 20px 40px;
+    width: 100%;
+    max-width: 430px;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-handle { width: 40px; height: 4px; background: #DDD; border-radius: 2px; margin: 0 auto 20px; }
+  .modal-title { font-family: 'Yatra One', cursive; font-size: 1.2rem; color: var(--red-urge); margin-bottom: 6px; }
+  .modal-sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 18px; }
+  .modal-textarea {
+    width: 100%;
+    border: 1.5px solid #DDD;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    resize: none;
+    height: 90px;
+    color: var(--dark);
+    background: white;
+    margin-bottom: 14px;
+  }
+  .modal-textarea:focus { outline: none; border-color: var(--saffron); }
+  .modal-btn-row { display: flex; gap: 10px; }
+  .btn-primary {
+    flex: 1;
+    padding: 13px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+    color: white;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .btn-cancel {
+    padding: 13px 18px;
+    border-radius: 12px;
+    border: 1.5px solid #DDD;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Yatra One', cursive;
+    font-size: 1.15rem;
+    color: var(--dark);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  /* LOG LIST */
+  .log-item {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--red-urge);
+    font-size: 0.8rem;
+  }
+  .log-date { color: var(--saffron); font-size: 0.7rem; font-weight: 600; margin-bottom: 4px; }
+  .log-note { color: var(--text-muted); }
+  .no-log { text-align: center; color: var(--text-muted); font-size: 0.82rem; padding: 30px 0; }
+
+  /* HABIT PROGRESS BAR */
+  .habit-progress-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 14px; }
+  .habit-progress-bar { flex: 1; height: 6px; background: #EEE; border-radius: 3px; overflow: hidden; }
+  .habit-progress-fill { height: 100%; background: linear-gradient(90deg, var(--saffron), var(--gold)); border-radius: 3px; transition: width 0.4s; }
+  .habit-progress-text { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+
+  .quote-refresh-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(232,101,26,0.3);
+    background: transparent;
+    color: var(--saffron);
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+  }
+  .quote-refresh-btn:hover { background: rgba(232,101,26,0.07); }
+
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge {
+    display: flex; align-items: center; gap: 5px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+  .badge.earned { background: rgba(30,123,52,0.1); color: var(--green-habit); border: 1px solid rgba(30,123,52,0.25); }
+  .badge.locked-b { background: rgba(0,0,0,0.04); color: #BBB; border: 1px solid #EEE; }
+
+  .urge-counter-display {
+    text-align: center;
+    padding: 10px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .urge-count-num { font-weight: 700; color: var(--saffron); font-size: 1.1rem; }
+
+  /* NAAM JAP */
+  .jap-setup-card {
+    background: linear-gradient(135deg, var(--dark), var(--dark2));
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(212,160,23,0.25);
+  }
+  .jap-setup-title {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .god-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .god-chip {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1.5px solid rgba(212,160,23,0.3);
+    background: transparent;
+    color: rgba(212,160,23,0.7);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+  }
+  .god-chip:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,160,23,0.08); }
+  .god-chip.selected { background: var(--gold); color: var(--dark); border-color: var(--gold); font-weight: 700; }
+  .custom-name-row {
+    display: flex;
+    gap: 8px;
+  }
+  .custom-name-input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(212,160,23,0.3);
+    background: rgba(255,255,255,0.05);
+    color: var(--cream);
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    font-size: 1rem;
+  }
+  .custom-name-input::placeholder { color: rgba(212,160,23,0.35); font-size: 0.8rem; font-family: 'DM Sans', sans-serif; }
+  .custom-name-input:focus { outline: none; border-color: var(--gold); }
+  .set-name-btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    background: var(--saffron);
+    color: white;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .jap-main-card {
+    background: linear-gradient(160deg, var(--dark) 0%, #0D0800 100%);
+    border-radius: 24px;
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px solid rgba(212,160,23,0.2);
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .jap-main-card::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(212,160,23,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .jap-god-name {
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    font-size: 2.2rem;
+    color: var(--gold-light);
+    text-shadow: 0 0 25px rgba(212,160,23,0.5);
+    margin-bottom: 6px;
+    animation: gentlePulse 2.5s ease-in-out infinite;
+  }
+  @keyframes gentlePulse {
+    0%,100% { text-shadow: 0 0 20px rgba(212,160,23,0.4); }
+    50% { text-shadow: 0 0 40px rgba(212,160,23,0.8), 0 0 60px rgba(232,101,26,0.2); }
+  }
+  .jap-count-display {
+    font-family: 'Yatra One', cursive;
+    font-size: 4.5rem;
+    color: white;
+    line-height: 1;
+    margin: 10px 0 4px;
+  }
+  .jap-mala-info {
+    font-size: 0.72rem;
+    color: rgba(212,160,23,0.6);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .jap-tap-btn {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    border: none;
+    background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold), var(--saffron));
+    color: var(--dark);
+    font-size: 2rem;
+    cursor: pointer;
+    box-shadow: 0 0 0 0 rgba(212,160,23,0.4);
+    transition: transform 0.08s;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+    -webkit-user-select: none; user-select: none;
+  }
+  .jap-tap-btn:active {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 15px rgba(212,160,23,0);
+  }
+  .jap-tap-btn.tapped {
+    animation: tapRipple 0.35s ease-out;
+  }
+  @keyframes tapRipple {
+    0% { box-shadow: 0 0 0 0 rgba(212,160,23,0.5); }
+    100% { box-shadow: 0 0 0 22px rgba(212,160,23,0); }
+  }
+  .jap-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .jap-ctrl-btn {
+    flex: 1;
+    padding: 11px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(212,160,23,0.25);
+    background: transparent;
+    color: var(--gold);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .jap-ctrl-btn:hover { background: rgba(212,160,23,0.1); }
+  .jap-ctrl-btn.danger { color: #E57373; border-color: rgba(192,57,43,0.3); }
+  .jap-ctrl-btn.danger:hover { background: rgba(192,57,43,0.1); }
+
+  .mala-progress-wrap {
+    margin: 16px 0;
+    text-align: center;
+  }
+  .mala-beads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 14px;
+    border: 1px solid rgba(212,160,23,0.1);
+  }
+  .bead {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: rgba(212,160,23,0.15);
+    border: 1px solid rgba(212,160,23,0.2);
+    transition: background 0.2s;
+  }
+  .bead.done { background: var(--gold); border-color: var(--gold-light); }
+  .bead.sumeru { width: 18px; height: 18px; background: var(--saffron); border-color: var(--deep-saffron); }
+  .bead.sumeru.done { background: var(--deep-saffron); }
+
+  .jap-stats-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .jap-stat {
+    flex: 1;
+    background: white;
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .jap-stat-num { font-family: 'Yatra One', cursive; font-size: 1.6rem; color: var(--saffron); }
+  .jap-stat-label { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; letter-spacing: 1px; }
+
+  .target-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    background: white;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .target-label { font-size: 0.8rem; color: var(--text-muted); flex: 1; }
+  .target-select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1.5px solid rgba(232,101,26,0.3);
+    font-size: 0.82rem;
+    color: var(--dark);
+    background: var(--cream);
+    cursor: pointer;
+  }
+  .target-progress-bar { height: 6px; background: #EEE; border-radius: 3px; overflow: hidden; margin-top: 6px; }
+  .target-progress-fill { height: 100%; background: linear-gradient(90deg, var(--saffron), var(--gold)); border-radius: 3px; transition: width 0.3s; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="om-symbol">ॐ</div>
+    <div class="app-title">ब्रह्मचर्य</div>
+    <div class="app-subtitle">The Path of Discipline</div>
+  </div>
+
+  <!-- NAV TABS -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('streak')">
+      <span class="tab-icon">🔥</span>Streak
+    </button>
+    <button class="nav-tab" onclick="showTab('urge')">
+      <span class="tab-icon">🆘</span>Urge SOS
+    </button>
+    <button class="nav-tab" onclick="showTab('habits')">
+      <span class="tab-icon">✅</span>Habits
+    </button>
+    <button class="nav-tab" onclick="showTab('shloka')">
+      <span class="tab-icon">📿</span>Shloka
+    </button>
+    <button class="nav-tab" onclick="showTab('benefits')">
+      <span class="tab-icon">⚡</span>Benefits
+    </button>
+    <button class="nav-tab" onclick="showTab('log')">
+      <span class="tab-icon">📋</span>Log
+    </button>
+    <button class="nav-tab" onclick="showTab('jap')">
+      <span class="tab-icon">🔔</span>Naam Jap
+    </button>
+  </div>
+
+  <!-- STREAK TAB -->
+  <div class="section active" id="tab-streak">
+    <div class="streak-card">
+      <div class="streak-label">🔥 Current Streak</div>
+      <div class="streak-number" id="streak-num">0</div>
+      <div class="streak-days-label">DAYS</div>
+      <div class="streak-since" id="streak-since">Start karo aaj se — pehla kadam sabse important hai</div>
+      <div class="milestone-tag" id="milestone-tag">🌱 Abhi shuru karo</div>
+    </div>
+
+    <div class="badge-row" id="badge-row"></div>
+
+    <button class="relapse-btn" onclick="openRelapseModal()">
+      ⚠️ Relapse ho gaya — Log karein & Restart karein
+    </button>
+
+    <div class="section-title">📊 Stats</div>
+    <div class="benefit-card" style="border-left-color: var(--gold);">
+      <div class="benefit-day">ALL TIME</div>
+      <div class="benefit-title">Total Attempts: <span id="total-attempts">0</span></div>
+      <div class="benefit-desc">Best Streak: <span id="best-streak">0</span> days &nbsp;|&nbsp; Relapses Logged: <span id="total-relapses">0</span></div>
+    </div>
+  </div>
+
+  <!-- URGE SOS TAB -->
+  <div class="section" id="tab-urge">
+    <div class="urge-card">
+      <div class="urge-title">🆘 Urge aa raha hai? Ruko. Pado.</div>
+      <div class="urge-quote" id="urge-quote-text">Loading...</div>
+      <button class="quote-refresh-btn" onclick="refreshUrgeQuote()">🔄 Dusra quote dikhao</button>
+    </div>
+
+    <div class="urge-counter-display">
+      Aaj kitni baar urge aaya: <span class="urge-count-num" id="urge-count">0</span>
+    </div>
+
+    <div class="urge-card" style="background: linear-gradient(135deg, #1A1000, #2E1A00); border-color: rgba(212,160,23,0.3);">
+      <div class="urge-title" style="color: var(--gold);">⚡ Abhi ye karo — Distract Yourself</div>
+      <button class="urge-action-btn" onclick="incrementUrge()">🧘 5 Min Anulom-Vilom karo (Log Urge)</button>
+      <button class="urge-action-btn" onclick="incrementUrge()">🚿 Thanda paani peeo / Naha lo (Log Urge)</button>
+      <button class="urge-action-btn" onclick="incrementUrge()">🏃 Bahar jaao, 10 min walk (Log Urge)</button>
+      <button class="urge-action-btn secondary" onclick="openYT()">📺 Premanand Ji ka video dekho</button>
+    </div>
+
+    <div class="section-title">🎬 Premanand Ji Maharaj Videos</div>
+    <a class="video-card" href="https://www.youtube.com/results?search_query=premanand+ji+maharaj+brahmacharya" target="_blank">
+      <div class="video-thumb">▶️</div>
+      <div class="video-info">
+        <div class="video-title">Brahmacharya ka Mahatva — Premanand Ji Maharaj</div>
+        <div class="video-channel">YouTube Search — Premanand Ji Maharaj</div>
+      </div>
+      <div class="video-arrow">→</div>
+    </a>
+    <a class="video-card" href="https://www.youtube.com/results?search_query=premanand+ji+maharaj+kaam+vasna+control" target="_blank">
+      <div class="video-thumb">▶️</div>
+      <div class="video-info">
+        <div class="video-title">Kaam Vasna ko Kaise Jeete — Premanand Ji</div>
+        <div class="video-channel">YouTube Search — Kaam Vasna Control</div>
+      </div>
+      <div class="video-arrow">→</div>
+    </a>
+    <a class="video-card" href="https://www.youtube.com/results?search_query=premanand+ji+maharaj+mann+ko+kaise+control+kare" target="_blank">
+      <div class="video-thumb">▶️</div>
+      <div class="video-info">
+        <div class="video-title">Mann Ko Control Karna — Premanand Ji Maharaj</div>
+        <div class="video-channel">YouTube Search — Mann Control</div>
+      </div>
+      <div class="video-arrow">→</div>
+    </a>
+    <a class="video-card" href="https://www.youtube.com/@PremanandJiMaharaj" target="_blank">
+      <div class="video-thumb">🔔</div>
+      <div class="video-info">
+        <div class="video-title">Premanand Ji Maharaj — Official YouTube Channel</div>
+        <div class="video-channel">Subscribe karo — Daily Satsang</div>
+      </div>
+      <div class="video-arrow">→</div>
+    </a>
+  </div>
+
+  <!-- HABITS TAB -->
+  <div class="section" id="tab-habits">
+    <div class="section-title">✅ Aaj Ki Habits</div>
+    <div class="habit-progress-row">
+      <div class="habit-progress-bar"><div class="habit-progress-fill" id="habit-bar" style="width:0%"></div></div>
+      <div class="habit-progress-text" id="habit-progress-text">0/7 complete</div>
+    </div>
+    <div id="habit-list"></div>
+    <button class="quote-refresh-btn" style="margin-top:6px;" onclick="resetHabits()">🔄 Kal ki habits reset karo</button>
+  </div>
+
+  <!-- SHLOKA TAB -->
+  <div class="section" id="tab-shloka">
+    <div class="section-title">📿 Aaj Ka Shloka</div>
+    <div class="shloka-card">
+      <div class="shloka-nav">
+        <button class="shloka-nav-btn" onclick="prevShloka()">‹</button>
+        <span class="shloka-counter" id="shloka-counter">1 / 8</span>
+        <button class="shloka-nav-btn" onclick="nextShloka()">›</button>
+      </div>
+      <div class="shloka-sanskrit" id="shloka-text"></div>
+      <div class="shloka-meaning" id="shloka-meaning"></div>
+      <div class="shloka-source" id="shloka-source"></div>
+    </div>
+
+    <div class="section-title">💬 Motivational Quotes</div>
+    <div id="daily-quote-card" class="benefit-card" style="border-left-color: var(--saffron);"></div>
+    <button class="quote-refresh-btn" onclick="refreshDailyQuote()">🔄 Naya quote</button>
+  </div>
+
+  <!-- BENEFITS TAB -->
+  <div class="section" id="tab-benefits">
+    <div class="section-title">⚡ Brahmacharya ke Fayde</div>
+    <div id="benefits-list"></div>
+  </div>
+
+  <!-- LOG TAB -->
+  <div class="section" id="tab-log">
+    <div class="section-title">📋 Relapse Log</div>
+    <div id="relapse-log-list"></div>
+  </div>
+
+  <!-- NAAM JAP TAB -->
+  <div class="section" id="tab-jap">
+
+    <!-- Setup Card -->
+    <div class="jap-setup-card">
+      <div class="jap-setup-title">🙏 Apna Ishwar Chuniye</div>
+      <div class="god-presets" id="god-presets">
+        <button class="god-chip" onclick="selectGod('ॐ नमः शिवाय')">ॐ नमः शिवाय</button>
+        <button class="god-chip" onclick="selectGod('राम')">राम</button>
+        <button class="god-chip" onclick="selectGod('हरे कृष्ण')">हरे कृष्ण</button>
+        <button class="god-chip" onclick="selectGod('जय माता दी')">जय माता दी</button>
+        <button class="god-chip" onclick="selectGod('ॐ')">ॐ</button>
+        <button class="god-chip" onclick="selectGod('गणपति बप्पा')">गणपति बप्पा</button>
+        <button class="god-chip" onclick="selectGod('सीताराम')">सीताराम</button>
+        <button class="god-chip" onclick="selectGod('ॐ नमो नारायण')">ॐ नमो नारायण</button>
+      </div>
+      <div class="custom-name-row">
+        <input class="custom-name-input" id="custom-god-input" placeholder="Ya apna naam likho..." />
+        <button class="set-name-btn" onclick="setCustomGod()">Set ✓</button>
+      </div>
+    </div>
+
+    <!-- Daily Target -->
+    <div class="target-row">
+      <div>
+        <div class="target-label">🎯 Aaj ka Target</div>
+        <div class="target-progress-bar"><div class="target-progress-fill" id="target-bar" style="width:0%"></div></div>
+      </div>
+      <select class="target-select" id="target-select" onchange="setTarget()">
+        <option value="108">108 (1 Mala)</option>
+        <option value="216">216 (2 Mala)</option>
+        <option value="324">324 (3 Mala)</option>
+        <option value="540">540 (5 Mala)</option>
+        <option value="1008">1008 (Special)</option>
+      </select>
+    </div>
+
+    <!-- Main Jap Card -->
+    <div class="jap-main-card">
+      <div class="jap-god-name" id="jap-god-display">ॐ</div>
+      <div class="jap-count-display" id="jap-count-display">0</div>
+      <div class="jap-mala-info" id="jap-mala-info">0 Mala complete</div>
+
+      <!-- Mala Beads (108 beads visual) -->
+      <div class="mala-progress-wrap">
+        <div class="mala-beads" id="mala-beads"></div>
+      </div>
+
+      <button class="jap-tap-btn" id="jap-tap-btn" onclick="doJap()">🙏</button>
+
+      <div class="jap-controls">
+        <button class="jap-ctrl-btn" onclick="undoJap()">↩ Undo</button>
+        <button class="jap-ctrl-btn danger" onclick="resetJapToday()">🔄 Reset Aaj</button>
+        <button class="jap-ctrl-btn danger" onclick="resetJapAll()">🗑 Sab Reset</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="section-title">📊 Jap Stats</div>
+    <div class="jap-stats-row">
+      <div class="jap-stat">
+        <div class="jap-stat-num" id="jap-today-stat">0</div>
+        <div class="jap-stat-label">AAJ</div>
+      </div>
+      <div class="jap-stat">
+        <div class="jap-stat-num" id="jap-total-stat">0</div>
+        <div class="jap-stat-label">TOTAL</div>
+      </div>
+      <div class="jap-stat">
+        <div class="jap-stat-num" id="jap-mala-stat">0</div>
+        <div class="jap-stat-label">MALAS</div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /app -->
+
+<!-- RELAPSE MODAL -->
+<div class="modal-overlay" id="relapse-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⚠️ Relapse Log</div>
+    <div class="modal-sub">Kya hua? Honest raho. Ye log tumhare liye hai — judgement nahi, growth hai.</div>
+    <textarea class="modal-textarea" id="relapse-note" placeholder="Trigger kya tha? Kab hua? Kaise feel ho raha hai abhi?"></textarea>
+    <div class="modal-btn-row">
+      <button class="btn-cancel" onclick="closeRelapseModal()">Cancel</button>
+      <button class="btn-primary" onclick="confirmRelapse()">Log & Restart Streak 🔄</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const SHLOKAS = [
+  { text: "ब्रह्मचर्येण तपसा देवा मृत्युमपाघ्नत।", meaning: "Brahmacharya aur tapa ke dwara devta ne mrityu ko bhi jeet liya.", source: "— Atharva Veda 11.5.19" },
+  { text: "नायमात्मा बलहीनेन लभ्यः।", meaning: "Ye Atma (aatmik shakti) kamzor vyakti ko nahi milti. Bal chahiye — shareer ka, mann ka, aur veerya ka.", source: "— Mundaka Upanishad 3.2.4" },
+  { text: "इन्द्रियाणि पराण्याहुरिन्द्रियेभ्यः परं मनः।\nमनसस्तु परा बुद्धिर्यो बुद्धेः परतस्तु सः।", meaning: "Indriyaan badi hain, mann unse bada hai, buddhi mann se badi hai — lekin jo buddhi se bhi upar hai, wahi Atma hai. Apni indriyaan jeetkar ussi Atma tak pahuncho.", source: "— Bhagavad Gita 3.42" },
+  { text: "यं हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ।\nसमदुःखसुखं धीरं सोऽमृतत्वाय कल्पते।", meaning: "Jo vyakti sukh-dukh se nahi dalta, jo dheera hai, wahi amartwa ka adhikari hai. PMO ek sukh ka bhram hai — asli sukh toh andar hai.", source: "— Bhagavad Gita 2.15" },
+  { text: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।", meaning: "Apne aap ko apne aap se hi uthao. Khud ko neeche mat girao. Tumhara worst enemy aur best friend — dono tum khud ho.", source: "— Bhagavad Gita 6.5" },
+  { text: "वीर्यं हि देवानामृतम्।", meaning: "Veerya hi devataon ka amrit hai. Isko vyarth mat gawao.", source: "— Shatapatha Brahmana" },
+  { text: "सर्वे भवन्तु सुखिनः। सर्वे सन्तु निरामयाः।", meaning: "Sabka bhala ho, sabko arogya mile. Apna bhala karna bhi dharma hai — apni shakti bachao, apna jeevan sanwaro.", source: "— Brihadaranyaka Upanishad" },
+  { text: "तपो न परं ब्रह्मचर्यात्।", meaning: "Brahmacharya se bada koi tapa nahi hai. Ye sabse badi sadhna hai.", source: "— Mahabharat, Anushasana Parva" },
+];
+
+const URGE_QUOTES = [
+  { q: "Veerya hi tera asli dhan hai. Ek baar jo lut gaya, wapas nahi aata. Kitna aur barbaad karega apne aap ko?", a: "— Swami Vivekananda (adapted)" },
+  { q: "Jo insaan apni indriyaan nahi jeet sakta, woh duniya mein kuch nahi jeet sakta. Screen tujhe jo dikha rahi hai woh jhooth hai — teri zindagi ka asli rang toh tu khud hai.", a: "— Premanand Ji Maharaj" },
+  { q: "5 second ki khushi ke liye kitne saalon ki mehnat barbad kar raha hai? Uthh. Ye waqt hai — ye moment dobara nahi aayega.", a: "— Harsh Reality" },
+  { q: "Nasha sirf sharaab ka nahi hota. Jo cheez tujhe roz raat ko khींchti hai — woh bhi nasha hai. Chhod. Abhi.", a: "— Anonymous" },
+  { q: "Teri aankhon mein woh tezz nahi rahi jab se tu yeh karne laga hai. Kya teri maa ne socha tha ki tera beta aisa banega?", a: "— Mirror Truth" },
+  { q: "Lakshya yaad kar. Sirf ek kaam — apna future version imagine kar. Kya woh aadmi abhi jo tu karne wala hai woh karta? Nahi. Toh tu bhi mat kar.", a: "— Identity Shift" },
+  { q: "Brain ko dopamine chahiye — use uske liye study kar, workout kar, kuch create kar. Porn ek nakli shortcut hai jo tujhe slow poision de raha hai.", a: "— Neuroscience of NoFap" },
+  { q: "Jo log historically great the — unke paas content nahi tha. Lekin unke paas ek cheez thi jo tere paas abhi nahi — apne mann par control. Woh control wapas le.", a: "— History's Warriors" },
+];
+
+const BENEFITS = [
+  { day: 1, title: "Pehla Kadam — Decision", desc: "Aaj tune decide kiya. Ye sab se bada kadam hai. Brain ke dopamine receptors ko reset hone mein time lagta hai — abhi struggle hoga, par ye normal hai." },
+  { day: 3, title: "Flatline Phase Shuru", desc: "Energy low lagegi, mood off. Ghabrao mat — brain dopamine receptors heal ho rahe hain. Ye withdrawal hai, weakness nahi." },
+  { day: 7, title: "1 Week — Pehli Jeet! 🏆", desc: "Testosterone levels measurably increase hote hain. Neend better hoti hai. Shareer mein ek subtle energy aane lagti hai. Ye real hai." },
+  { day: 14, title: "2 Weeks — Mann Saaf Hona Shuru", desc: "Brain fog kam hoti hai. Concentration better. Aankhen tezz. Social confidence thodi wapas aati hai. Log notice karte hain — tum nahi, par woh karte hain." },
+  { day: 21, title: "21 Din — Habit Break", desc: "Scientifically, purani habit ka loop kaafi weak ho jaata hai. Urges ab randomly nahi aate — predictable ho jaate hain aur manage karna aasaan." },
+  { day: 30, title: "30 Days — 'The Monk Mode' 🧘", desc: "Testosterone peak pe. Muscle recovery faster. Voice deeper. Aankhen mein ek teezz aur grounded look aata hai. Ye level woh log samjhenge jo yahan pahunche hain." },
+  { day: 60, title: "2 Months — Identity Shift", desc: "Tu ab pehle wala aadmi nahi raha. Dopamine system largely healed. Asli cheezein — achievement, connection, creation — zyada satisfying lagte hain. PMO boring lagti hai." },
+  { day: 90, title: "90 Days — Brahmacharya Siddhi 🔱", desc: "90 din ka Brahmacharya complete — teri shakti triple ho chuki hai. Ojas (vital energy) body mein accumulated hai. Ancient texts kehte hain is shakti se kuch bhi possible hai." },
+  { day: 180, title: "6 Months — Mahayogi Level", desc: "Is stage par urge khatam nahi hoti — par tujhe control milta hai jo pehle kabhi nahi tha. Focus, creativity, spiritual sensitivity — sab peak par hain." },
+  { day: 365, title: "1 Year — Brahmachari 🙏", desc: "Ek saal. Tu woh 1% mein hai jo yahan pahuncha. Tere andar ek teezz aur shameful nahi, balki garv se jeene ki shakti aa chuki hai. Jai Brahmacharya." },
+];
+
+const HABITS_LIST = [
+  { id: 'h1', icon: '🧘', name: 'Pranayam / Dhyan — 10 min' },
+  { id: 'h2', icon: '🚿', name: 'Thanda paani — Cold Shower' },
+  { id: 'h3', icon: '📖', name: 'Quran/Gita/Spiritual reading — 15 min' },
+  { id: 'h4', icon: '🏃', name: 'Exercise / Walk — 30 min' },
+  { id: 'h5', icon: '📵', name: 'Phone-free morning — 1 hour' },
+  { id: 'h6', icon: '🌙', name: 'Raat 10 baje phone band' },
+  { id: 'h7', icon: '🙏', name: 'Ishwar ka dhanyawad — Gratitude' },
+];
+
+const BADGES = [
+  { days: 1, label: '🌱 Day 1', tip: 'Pehla Kadam' },
+  { days: 7, label: '🔥 Week 1', tip: '7 Din' },
+  { days: 14, label: '⚡ 2 Weeks', tip: '14 Din' },
+  { days: 30, label: '🏆 30 Days', tip: '1 Mahina' },
+  { days: 60, label: '🧘 60 Days', tip: '2 Mahine' },
+  { days: 90, label: '🔱 90 Days', tip: 'Siddhi' },
+];
+
+// ===== STATE =====
+let state = {
+  startDate: null,
+  bestStreak: 0,
+  totalAttempts: 0,
+  relapseLog: [],
+  habits: {},
+  habitsDate: '',
+  urgeCount: 0,
+  urgeDate: '',
+  shlokaIndex: 0,
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('brahmacharya_v2');
+    if (s) state = { ...state, ...JSON.parse(s) };
+  } catch(e) {}
+}
+
+function saveState() {
+  localStorage.setItem('brahmacharya_v2', JSON.stringify(state));
+}
+
+// ===== STREAK =====
+function getStreakDays() {
+  if (!state.startDate) return 0;
+  const start = new Date(state.startDate);
+  const now = new Date();
+  const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+  return Math.max(0, diff);
+}
+
+function getMilestone(days) {
+  if (days >= 365) return '🔱 Brahmachari — 1 Year!';
+  if (days >= 180) return '🧘 Mahayogi — 6 Months!';
+  if (days >= 90) return '🏆 Siddhi — 90 Days!';
+  if (days >= 60) return '⚡ 60 Days Strong!';
+  if (days >= 30) return '🔥 30 Days — Monk Mode!';
+  if (days >= 21) return '💪 21 Days — Habit Break!';
+  if (days >= 14) return '✨ 2 Weeks — Mann Saaf!';
+  if (days >= 7) return '🌟 1 Week — Pehli Jeet!';
+  if (days >= 3) return '💧 3 Days — Fighting!';
+  if (days >= 1) return '🌱 Day ' + days + ' — Chal raha hai!';
+  return '🌱 Abhi shuru karo';
+}
+
+function renderStreak() {
+  const days = getStreakDays();
+  document.getElementById('streak-num').textContent = days;
+  document.getElementById('milestone-tag').textContent = getMilestone(days);
+
+  if (state.startDate) {
+    const d = new Date(state.startDate);
+    document.getElementById('streak-since').textContent = `Shuruat: ${d.toLocaleDateString('hi-IN', {day:'numeric', month:'long', year:'numeric'})}`;
+  }
+
+  document.getElementById('best-streak').textContent = Math.max(state.bestStreak, days);
+  document.getElementById('total-attempts').textContent = state.totalAttempts;
+  document.getElementById('total-relapses').textContent = state.relapseLog.length;
+
+  // Badges
+  const row = document.getElementById('badge-row');
+  row.innerHTML = '';
+  BADGES.forEach(b => {
+    const earned = days >= b.days;
+    const el = document.createElement('div');
+    el.className = 'badge ' + (earned ? 'earned' : 'locked-b');
+    el.textContent = earned ? b.label : '🔒 ' + b.tip;
+    row.appendChild(el);
+  });
+}
+
+// ===== RELAPSE =====
+function openRelapseModal() {
+  document.getElementById('relapse-modal').classList.add('open');
+}
+function closeRelapseModal() {
+  document.getElementById('relapse-modal').classList.remove('open');
+  document.getElementById('relapse-note').value = '';
+}
+function confirmRelapse() {
+  const note = document.getElementById('relapse-note').value.trim();
+  const days = getStreakDays();
+  if (days > state.bestStreak) state.bestStreak = days;
+
+  state.relapseLog.unshift({
+    date: new Date().toLocaleDateString('hi-IN', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'}),
+    days: days,
+    note: note || 'Koi note nahi likha.',
+  });
+
+  state.startDate = new Date().toISOString();
+  state.totalAttempts++;
+  saveState();
+  closeRelapseModal();
+  renderStreak();
+  renderLog();
+  showTab('streak');
+}
+
+function renderLog() {
+  const el = document.getElementById('relapse-log-list');
+  if (state.relapseLog.length === 0) {
+    el.innerHTML = '<div class="no-log">🙏 Koi relapse log nahi — bahut achha!</div>';
+    return;
+  }
+  el.innerHTML = state.relapseLog.map(r => `
+    <div class="log-item">
+      <div class="log-date">${r.date} — ${r.days} din ki streak thi</div>
+      <div class="log-note">${r.note}</div>
+    </div>
+  `).join('');
+}
+
+// ===== HABITS =====
+function getTodayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function renderHabits() {
+  const today = getTodayKey();
+  if (state.habitsDate !== today) {
+    state.habits = {};
+    state.habitsDate = today;
+    saveState();
+  }
+  const list = document.getElementById('habit-list');
+  const done = HABITS_LIST.filter(h => state.habits[h.id]).length;
+  const pct = Math.round((done / HABITS_LIST.length) * 100);
+  document.getElementById('habit-bar').style.width = pct + '%';
+  document.getElementById('habit-progress-text').textContent = `${done}/${HABITS_LIST.length} complete`;
+
+  list.innerHTML = HABITS_LIST.map(h => `
+    <div class="habit-item ${state.habits[h.id] ? 'done' : ''}" onclick="toggleHabit('${h.id}')">
+      <div class="habit-checkbox">${state.habits[h.id] ? '✓' : ''}</div>
+      <div class="habit-icon">${h.icon}</div>
+      <div class="habit-name">${h.name}</div>
+    </div>
+  `).join('');
+}
+
+function toggleHabit(id) {
+  state.habits[id] = !state.habits[id];
+  saveState();
+  renderHabits();
+}
+
+function resetHabits() {
+  if (confirm('Kal ki habits reset karein?')) {
+    state.habits = {};
+    state.habitsDate = '';
+    saveState();
+    renderHabits();
+  }
+}
+
+// ===== SHLOKAS =====
+function renderShloka() {
+  const s = SHLOKAS[state.shlokaIndex];
+  document.getElementById('shloka-text').textContent = s.text;
+  document.getElementById('shloka-meaning').textContent = s.meaning;
+  document.getElementById('shloka-source').textContent = s.source;
+  document.getElementById('shloka-counter').textContent = `${state.shlokaIndex + 1} / ${SHLOKAS.length}`;
+}
+
+function prevShloka() {
+  state.shlokaIndex = (state.shlokaIndex - 1 + SHLOKAS.length) % SHLOKAS.length;
+  saveState();
+  renderShloka();
+}
+function nextShloka() {
+  state.shlokaIndex = (state.shlokaIndex + 1) % SHLOKAS.length;
+  saveState();
+  renderShloka();
+}
+
+// ===== URGE =====
+let currentUrgeQuote = 0;
+function renderUrgeQuote() {
+  const q = URGE_QUOTES[currentUrgeQuote];
+  document.getElementById('urge-quote-text').innerHTML = `"${q.q}"<span class="urge-quote-author">${q.a}</span>`;
+}
+function refreshUrgeQuote() {
+  currentUrgeQuote = (currentUrgeQuote + 1) % URGE_QUOTES.length;
+  renderUrgeQuote();
+}
+
+function incrementUrge() {
+  const today = getTodayKey();
+  if (state.urgeDate !== today) { state.urgeCount = 0; state.urgeDate = today; }
+  state.urgeCount++;
+  saveState();
+  document.getElementById('urge-count').textContent = state.urgeCount;
+}
+
+function openYT() {
+  window.open('https://www.youtube.com/@PremanandJiMaharaj', '_blank');
+}
+
+// ===== DAILY QUOTE =====
+const DAILY_QUOTES = [
+  "Veerya ka nasha teri asli shakti hai — use vyarth mat gawao.",
+  "Jo khud ko jeet le, woh duniya ka sabse bada vijeta hai. — Mahabharat",
+  "Neend mein sapne aate hain — ankhon se samne ka sapna khud banao.",
+  "Yeh kuch minutes ki pleasure ke baad jo shame aata hai — woh real hai. Pleasure jhooth tha.",
+  "Har baar jab tune 'nahi' bola apne mann ko — teri aatma thoda aur strong hui.",
+  "Brahmachari ki aankhen alag hoti hain — unhe log recognize karte hain bina baat kiye.",
+];
+
+let currentDailyQuote = Math.floor(Math.random() * DAILY_QUOTES.length);
+function renderDailyQuote() {
+  const el = document.getElementById('daily-quote-card');
+  el.innerHTML = `<div class="benefit-day">💬 QUOTE OF THE DAY</div>
+    <div class="benefit-title" style="font-style:italic;font-weight:400;font-size:0.88rem;line-height:1.6;">"${DAILY_QUOTES[currentDailyQuote]}"</div>`;
+}
+function refreshDailyQuote() {
+  currentDailyQuote = (currentDailyQuote + 1) % DAILY_QUOTES.length;
+  renderDailyQuote();
+}
+
+// ===== BENEFITS =====
+function renderBenefits() {
+  const days = getStreakDays();
+  const el = document.getElementById('benefits-list');
+  el.innerHTML = BENEFITS.map(b => {
+    const unlocked = days >= b.day;
+    return `<div class="benefit-card ${unlocked ? 'unlocked' : 'locked'}">
+      <div class="benefit-day">DAY ${b.day} ${unlocked ? '✅ UNLOCKED' : '🔒 LOCKED'}</div>
+      <div class="benefit-title">${b.title}</div>
+      <div class="benefit-desc">${b.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+// ===== TABS =====
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const tabs = ['streak','urge','habits','shloka','benefits','log','jap'];
+  const idx = tabs.indexOf(name);
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+
+  // Re-render as needed
+  if (name === 'benefits') renderBenefits();
+  if (name === 'habits') renderHabits();
+  if (name === 'log') renderLog();
+  if (name === 'jap') renderJap();
+}
+
+// ===== NAAM JAP =====
+const JAP_MALA_SIZE = 108;
+
+function japState() {
+  if (!state.jap) state.jap = { godName: 'ॐ', todayCount: 0, todayDate: '', totalCount: 0, target: 108 };
+  const today = getTodayKey();
+  if (state.jap.todayDate !== today) { state.jap.todayCount = 0; state.jap.todayDate = today; }
+  return state.jap;
+}
+
+function selectGod(name) {
+  japState().godName = name;
+  saveState();
+  renderJap();
+  // highlight chip
+  document.querySelectorAll('.god-chip').forEach(c => {
+    c.classList.toggle('selected', c.textContent === name);
+  });
+}
+
+function setCustomGod() {
+  const val = document.getElementById('custom-god-input').value.trim();
+  if (!val) return;
+  japState().godName = val;
+  saveState();
+  document.querySelectorAll('.god-chip').forEach(c => c.classList.remove('selected'));
+  document.getElementById('custom-god-input').value = '';
+  renderJap();
+}
+
+function setTarget() {
+  japState().target = parseInt(document.getElementById('target-select').value);
+  saveState();
+  renderJap();
+}
+
+function doJap() {
+  const j = japState();
+  j.todayCount++;
+  j.totalCount++;
+  saveState();
+  // tap animation
+  const btn = document.getElementById('jap-tap-btn');
+  btn.classList.remove('tapped');
+  void btn.offsetWidth;
+  btn.classList.add('tapped');
+  renderJap();
+}
+
+function undoJap() {
+  const j = japState();
+  if (j.todayCount > 0) { j.todayCount--; j.totalCount = Math.max(0, j.totalCount - 1); }
+  saveState();
+  renderJap();
+}
+
+function resetJapToday() {
+  if (!confirm('Aaj ki count reset karein?')) return;
+  japState().todayCount = 0;
+  saveState();
+  renderJap();
+}
+
+function resetJapAll() {
+  if (!confirm('Sab Naam Jap data reset karein?')) return;
+  state.jap = { godName: japState().godName, todayCount: 0, todayDate: getTodayKey(), totalCount: 0, target: japState().target };
+  saveState();
+  renderJap();
+}
+
+function renderJap() {
+  const j = japState();
+  document.getElementById('jap-god-display').textContent = j.godName;
+  document.getElementById('jap-count-display').textContent = j.todayCount;
+
+  const malas = Math.floor(j.todayCount / JAP_MALA_SIZE);
+  const rem = j.todayCount % JAP_MALA_SIZE;
+  document.getElementById('jap-mala-info').textContent = `${malas} Mala complete · ${rem} / ${JAP_MALA_SIZE} beads`;
+
+  // Mala beads (show current mala progress — 108 beads)
+  const beadsEl = document.getElementById('mala-beads');
+  beadsEl.innerHTML = '';
+  for (let i = 0; i < JAP_MALA_SIZE; i++) {
+    const b = document.createElement('div');
+    // Sumeru bead at position 0 and 54
+    const isSumeru = (i === 0 || i === 54);
+    b.className = 'bead' + (isSumeru ? ' sumeru' : '') + (i < rem ? ' done' : '');
+    beadsEl.appendChild(b);
+  }
+
+  // Target bar
+  const tgt = j.target || 108;
+  const pct = Math.min(100, Math.round((j.todayCount / tgt) * 100));
+  document.getElementById('target-bar').style.width = pct + '%';
+  document.getElementById('target-select').value = tgt;
+
+  // Stats
+  document.getElementById('jap-today-stat').textContent = j.todayCount;
+  document.getElementById('jap-total-stat').textContent = j.totalCount;
+  document.getElementById('jap-mala-stat').textContent = Math.floor(j.totalCount / JAP_MALA_SIZE);
+
+  // Highlight correct chip
+  document.querySelectorAll('.god-chip').forEach(c => {
+    c.classList.toggle('selected', c.textContent === j.godName);
+  });
+}
+
+
+function init() {
+  loadState();
+
+  // Start date default if new
+  if (!state.startDate) {
+    state.startDate = new Date().toISOString();
+    state.totalAttempts = 1;
+    saveState();
+  }
+
+  // Urge count today
+  const today = getTodayKey();
+  if (state.urgeDate !== today) { state.urgeCount = 0; state.urgeDate = today; }
+  document.getElementById('urge-count').textContent = state.urgeCount;
+
+  renderStreak();
+  renderShloka();
+  renderHabits();
+  renderLog();
+  renderUrgeQuote();
+  renderDailyQuote();
+  renderBenefits();
+  renderJap();
+}
+
+init();
+</script>
+</body>
+</html>
